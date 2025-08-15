@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hastinapur Digital Museum</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+    
+    <!-- Meta tags for better SEO and mobile optimization -->
+    <meta name="description" content="Explore 5000 years of Hastinapur's rich history from the Mahabharata era to modern times through our interactive digital museum.">
+    <meta name="keywords" content="Hastinapur, Mahabharata, Digital Museum, Indian History, Archaeological Sites">
+    <meta name="author" content="Hastinapur Digital Museum">
+    <meta name="theme-color" content="#8B4513">
+    
+    <!-- Optimized Google Translate Integration -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi,ur,bn,ta,te,mr,gu,pa,sa,kn,ml,as,or',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false,
+                multilanguagePage: true
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</head>
+<body>
+    <!-- Enhanced Navigation Header with Mobile Optimization -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>
+                    <i class="fas fa-landmark" aria-hidden="true"></i>
+                    Hastinapur Digital Museum
+                </h2>
+            </div>
+            
+            <div class="nav-menu" id="nav-menu">
+                <a href="#" class="nav-link" onclick="showSection('home')" role="button" aria-label="Go to Home section">
+                    <i class="fas fa-home" aria-hidden="true"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-link" onclick="showSection('timeline')" role="button" aria-label="Go to Timeline section">
+                    <i class="fas fa-clock" aria-hidden="true"></i>
+                    <span>Timeline</span>
+                </a>
+                <a href="#" class="nav-link" onclick="showSection('gallery')" role="button" aria-label="Go to Artifacts section">
+                    <i class="fas fa-images" aria-hidden="true"></i>
+                    <span>Artifacts</span>
+                </a>
+                <a href="#" class="nav-link" onclick="showSection('map')" role="button" aria-label="Go to Map section">
+                    <i class="fas fa-map" aria-hidden="true"></i>
+                    <span>Map</span>
+                </a>
+                
+                <!-- Enhanced Language Selector -->
+                <div class="language-selector-container">
+                    <button class="language-toggle-btn" onclick="toggleLanguageDropdown()" aria-label="Select Language" aria-expanded="false">
+                        <i class="fas fa-globe" aria-hidden="true"></i>
+                        <span class="language-text">Language</span>
+                        <i class="fas fa-chevron-down arrow" aria-hidden="true"></i>
+                    </button>
+                    
+                    <div class="language-dropdown" id="language-dropdown">
+                        <a href="#" onclick="changeLanguage('en')" data-lang="en">
+                            <span class="flag">🇬🇧</span>
+                            <span>English</span>
+                        </a>
+                        <a href="#" onclick="changeLanguage('hi')" data-lang="hi">
+                            <span class="flag">🇮🇳</span>
+                            <span>हिंदी</span>
+                        </a>
+                        <a href="#" onclick="changeLanguage('ur')" data-lang="ur">
+                            <span class="flag">🇵🇰</span>
+                            <span>اردو</span>
+                        </a>
+                        <a href="#" onclick="changeLanguage('bn')" data-lang="bn">
+                            <span class="flag">🇧🇩</span>
+                            <span>বাংলা</span>
+                        </a>
+                        <a href="#" onclick="changeLanguage('ta')" data-lang="ta">
+                            <span class="flag">🇮🇳</span>
+                            <span>தமிழ்</span>
+                        </a>
+                        <a href="#" onclick="changeLanguage('te')" data-lang="te">
+                            <span class="flag">🇮🇳</span>
+                            <span>తెలుగు</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Hidden Google Translate Element -->
+                    <div id="google_translate_element" style="display: none;" aria-hidden="true"></div>
+                </div>
+            </div>
+            
+            <!-- Enhanced Mobile Hamburger Menu -->
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Loading Overlay for Translations -->
+    <div id="translation-loading" class="loading-overlay" style="display: none;" aria-hidden="true">
+        <div class="loading-content">
+            <div class="loading-spinner" aria-hidden="true"></div>
+            <p>Translating content...</p>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main id="main-content" role="main">
+        <!-- Enhanced Home Section -->
+        <section id="home" class="section active" aria-labelledby="home-title">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 id="home-title" class="hero-title">Welcome to Hastinapur</h1>
+                    <p class="hero-subtitle">Journey Through 5000 Years of History</p>
+                    <p class="hero-description">
+                        Discover the legendary city of Hastinapur, from its glorious days as the capital 
+                        of the Kuru kingdom during the Mahabharata era to its evolution through centuries 
+                        of dynasties, cultural transformations, and modern development.
+                    </p>
+                    <button class="cta-button" onclick="showSection('timeline')" aria-label="Explore Timeline section">
+                        <i class="fas fa-compass" aria-hidden="true"></i>
+                        Explore Timeline
+                    </button>
+                </div>
+                <div class="hero-image">
+                    <img src="https://via.placeholder.com/600x400/8B4513/FFFFFF?text=Ancient+Hastinapur" 
+                         alt="Ancient Hastinapur archaeological site showing historical ruins and excavations"
+                         loading="lazy" />
+                </div>
+            </div>
+
+            <!-- Enhanced Quick Stats -->
+            <div class="stats-container" role="region" aria-label="Quick Statistics">
+                <div class="stat-card" tabindex="0">
+                    <i class="fas fa-calendar-alt stat-icon" aria-hidden="true"></i>
+                    <h3>3000+ BCE</h3>
+                    <p>Founded</p>
+                </div>
+                <div class="stat-card" tabindex="0">
+                    <i class="fas fa-crown stat-icon" aria-hidden="true"></i>
+                    <h3>50+</h3>
+                    <p>Dynasties</p>
+                </div>
+                <div class="stat-card" tabindex="0">
+                    <i class="fas fa-hourglass-half stat-icon" aria-hidden="true"></i>
+                    <h3>5000+</h3>
+                    <p>Years of History</p>
+                </div>
+                <div class="stat-card" tabindex="0">
+                    <i class="fas fa-gem stat-icon" aria-hidden="true"></i>
+                    <h3>200+</h3>
+                    <p>Artifacts</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Timeline Section -->
+        <section id="timeline" class="section" aria-labelledby="timeline-title">
+            <div class="section-header">
+                <h2 id="timeline-title">Historical Timeline</h2>
+                <div class="search-container" role="search">
+                    <label for="timeline-search" class="sr-only">Search timeline events</label>
+                    <input type="text" 
+                           id="timeline-search" 
+                           placeholder="Search events..." 
+                           aria-label="Search timeline events"
+                           autocomplete="off" />
+                    <button onclick="searchTimeline()" aria-label="Search">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Enhanced Era Selector -->
+            <div class="era-selector" role="tablist" aria-label="Historical Era Filter">
+                <button class="era-btn active" onclick="filterByEra('all')" role="tab" aria-selected="true">
+                    <i class="fas fa-globe-asia" aria-hidden="true"></i>
+                    <span>All Eras</span>
+                </button>
+                <button class="era-btn" onclick="filterByEra('ancient')" role="tab" aria-selected="false">
+                    <i class="fas fa-monument" aria-hidden="true"></i>
+                    <span>Ancient<span class="era-date"> (3000 BCE - 600 CE)</span></span>
+                </button>
+                <button class="era-btn" onclick="filterByEra('medieval')" role="tab" aria-selected="false">
+                    <i class="fas fa-chess-rook" aria-hidden="true"></i>
+                    <span>Medieval<span class="era-date"> (600 - 1500 CE)</span></span>
+                </button>
+                <button class="era-btn" onclick="filterByEra('mughal')" role="tab" aria-selected="false">
+                    <i class="fas fa-mosque" aria-hidden="true"></i>
+                    <span>Mughal<span class="era-date"> (1500 - 1800 CE)</span></span>
+                </button>
+                <button class="era-btn" onclick="filterByEra('colonial')" role="tab" aria-selected="false">
+                    <i class="fas fa-ship" aria-hidden="true"></i>
+                    <span>Colonial<span class="era-date"> (1800 - 1947 CE)</span></span>
+                </button>
+                <button class="era-btn" onclick="filterByEra('modern')" role="tab" aria-selected="false">
+                    <i class="fas fa-city" aria-hidden="true"></i>
+                    <span>Modern<span class="era-date"> (1947 - Present)</span></span>
+                </button>
+            </div>
+
+            <!-- Timeline Container -->
+            <div class="timeline-container" id="timeline-container" role="region" aria-label="Historical Timeline Events" aria-live="polite">
+                <!-- Timeline events will be dynamically populated here -->
+            </div>
+        </section>
+
+        <!-- Enhanced Gallery Section -->
+        <section id="gallery" class="section" aria-labelledby="gallery-title">
+            <div class="section-header">
+                <h2 id="gallery-title">Artifacts Gallery</h2>
+                <div class="gallery-filters" role="tablist" aria-label="Artifact Category Filter">
+                    <button class="filter-btn active" onclick="filterArtifacts('all')" role="tab" aria-selected="true">
+                        <i class="fas fa-th-large" aria-hidden="true"></i>
+                        <span>All</span>
+                    </button>
+                    <button class="filter-btn" onclick="filterArtifacts('sculpture')" role="tab" aria-selected="false">
+                        <i class="fas fa-user-friends" aria-hidden="true"></i>
+                        <span>Sculptures</span>
+                    </button>
+                    <button class="filter-btn" onclick="filterArtifacts('pottery')" role="tab" aria-selected="false">
+                        <i class="fas fa-wine-bottle" aria-hidden="true"></i>
+                        <span>Pottery</span>
+                    </button>
+                    <button class="filter-btn" onclick="filterArtifacts('coins')" role="tab" aria-selected="false">
+                        <i class="fas fa-coins" aria-hidden="true"></i>
+                        <span>Coins</span>
+                    </button>
+                    <button class="filter-btn" onclick="filterArtifacts('jewelry')" role="tab" aria-selected="false">
+                        <i class="fas fa-ring" aria-hidden="true"></i>
+                        <span>Jewelry</span>
+                    </button>
+                    <button class="filter-btn" onclick="filterArtifacts('weapons')" role="tab" aria-selected="false">
+                        <i class="fas fa-sword" aria-hidden="true"></i>
+                        <span>Weapons</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="gallery-grid" id="gallery-grid" role="region" aria-label="Artifact Collection" aria-live="polite">
+                <!-- Artifacts will be dynamically populated here -->
+            </div>
+        </section>
+
+        <!-- Enhanced Map Section -->
+        <section id="map" class="section" aria-labelledby="map-title">
+            <div class="section-header">
+                <h2 id="map-title">Historical Map</h2>
+                <p class="section-description">Explore the geographical evolution of Hastinapur through different time periods</p>
+            </div>
+            <div class="map-placeholder" role="img" aria-label="Historical map of Hastinapur region showing important locations">
+                <img src="https://via.placeholder.com/800x500/8B4513/FFFFFF?text=Historical+Map+of+Hastinapur+Region" 
+                     alt="Historical map showing the Hastinapur region with marked archaeological sites and landmarks"
+                     loading="lazy" />
+                <div class="map-overlay">
+                    <h3>
+                        <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
+                        Historical Locations
+                    </h3>
+                    <ul role="list">
+                        <li><i class="fas fa-university" aria-hidden="true"></i> Ancient Hastinapur Palace</li>
+                        <li><i class="fas fa-place-of-worship" aria-hidden="true"></i> Kuru Dynasty Temples</li>
+                        <li><i class="fas fa-fist-raised" aria-hidden="true"></i> Kurukshetra Battlefield</li>
+                        <li><i class="fas fa-search" aria-hidden="true"></i> Archaeological Excavation Sites</li>
+                        <li><i class="fas fa-water" aria-hidden="true"></i> Ancient Ganga Course</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Enhanced Event Detail Modal -->
+    <div id="event-modal" class="modal" role="dialog" aria-labelledby="event-modal-title" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="event-modal-title" class="modal-title"></h2>
+                <button class="close" onclick="closeModal()" aria-label="Close modal">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="modal-body">
+                <!-- Event details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Artifact Detail Modal -->
+    <div id="artifact-modal" class="modal" role="dialog" aria-labelledby="artifact-modal-title" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="artifact-modal-title" class="modal-title"></h2>
+                <button class="close" onclick="closeArtifactModal()" aria-label="Close modal">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div id="artifact-modal-body" class="modal-body">
+                <!-- Artifact details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top" onclick="scrollToTop()" aria-label="Back to top" style="display: none;">
+        <i class="fas fa-chevron-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="index.js"></script>
+</body>
+</html>
